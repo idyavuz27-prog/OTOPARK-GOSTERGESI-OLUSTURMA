@@ -1,0 +1,1 @@
+Bu projede simulink kullanılmamıştır ileride ki projelerde kullanılacaktır.

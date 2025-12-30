@@ -1,0 +1,66 @@
+clc;
+clear;
+close all;
+
+% Otopark kapasitesi
+toplamYer = 20;
+bosYer = toplamYer;
+
+% Ana pencere
+figure('Name','Otopark Göstergesi',...
+       'Position',[500 300 400 300],...
+       'NumberTitle','off');
+
+% Boş yer yazısı
+yazi = uicontrol('Style','text',...
+    'Position',[100 200 200 40],...
+    'FontSize',14,...
+    'String',['Boş Yer: ' num2str(bosYer)]);
+
+% Durum yazısı
+durum = uicontrol('Style','text',...
+    'Position',[100 160 200 30],...
+    'FontSize',12,...
+    'ForegroundColor','green',...
+    'String','OTOPARK BOŞ');
+
+% Araç giriş butonu
+uicontrol('Style','pushbutton',...
+    'String','Araç Giriş',...
+    'Position',[50 80 120 50],...
+    'FontSize',11,...
+    'Callback',@aracGiris);
+
+% Araç çıkış butonu
+uicontrol('Style','pushbutton',...
+    'String','Araç Çıkış',...
+    'Position',[230 80 120 50],...
+    'FontSize',11,...
+    'Callback',@aracCikis);
+
+%% --- Nested Functions ---
+
+    function aracGiris(~,~)
+        if bosYer > 0
+            bosYer = bosYer - 1;
+        end
+        guncelle();
+    end
+
+    function aracCikis(~,~)
+        if bosYer < toplamYer
+            bosYer = bosYer + 1;
+        end
+        guncelle();
+    end
+
+    function guncelle()
+        set(yazi,'String',['Boş Yer: ' num2str(bosYer)]);
+        if bosYer == 0
+            set(durum,'String','OTOPARK DOLU',...
+                'ForegroundColor','red');
+        else
+            set(durum,'String','OTOPARK BOŞ',...
+                'ForegroundColor','green');
+        end
+    end

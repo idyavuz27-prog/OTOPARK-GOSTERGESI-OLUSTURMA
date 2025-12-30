@@ -1,0 +1,6 @@
+## Algoritma
+
+1. Otopark kapasitesi tanımlanır
+2. Araç girişinde boş yer azaltılır
+3. Araç çıkışında boş yer artırılır
+4. Boş yer = 0 → OTOPARK DOLU
